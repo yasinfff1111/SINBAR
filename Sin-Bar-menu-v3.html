@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سین‌بار | Sin Bar — کافی‌بار خانگی یاسین</title>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
+  <link rel="preload" as="image" href="https://lh3.googleusercontent.com/d/19UFxc-qFwqjiFhVp597YolpOunj3574y=s320" fetchpriority="high" />
+  <!-- Google Fonts: Vazirmatn (FA), Playfair Display & Inter (EN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#1C1714',
+            espressoDeep: '#15110E',
+            roast: '#2A221D',
+            gold: '#B88A44',
+            goldLight: '#D4A85E',
+            cream: '#FAF6F0',
+            creamDark: '#F1E9DD',
+            borderWarm: '#E6DCCC',
+            mutedText: '#6E6358'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Typography & Mobile Viewport Setup */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #120F0D;
+      color: #1C1714;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* NOTE: no overflow-x:hidden on html/body — it turns body into a scroll
+       container, which breaks position:sticky and causes scroll jumps. */
+    html { scroll-behavior: smooth; }
+    #app-shell { overflow-x: clip; }
+    html[lang="fa"] body {
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-display-en {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* 3-slot sliding category bar: pills outside the window collapse & fade */
+    .category-scroller {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .cat-pill-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      margin-inline: 3px;
+      transition: flex-grow 0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  margin 0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  padding 0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  opacity 0.28s ease,
+                  background-color 0.25s ease, color 0.25s ease;
+    }
+    .cat-pill-btn.cat-hidden {
+      flex-grow: 0.0001;
+      margin-inline: 0;
+      padding-inline: 0 !important;
+      opacity: 0;
+      pointer-events: none;
+      border-width: 0 !important;
+    }
+    .cat-pill-btn > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-dot {
+      width: 5px; height: 5px; border-radius: 9999px;
+      background: rgba(250,246,240,0.22);
+      transition: all 0.3s ease;
+    }
+    .cat-dot.on { width: 14px; background: #D4A85E; }
+    /* Smooth Accordion Transition (Product Specs & FAQs) */
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.22s ease;
+      opacity: 0;
+    }
+    .accordion-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    /* Modal & Drawer Animations */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#120F0D]">
+
+  <!-- Mobile-Only App Shell (max-width 480px centered on larger screens) -->
+  <div id="app-shell" class="w-full max-w-[480px] min-h-screen bg-cream shadow-[0_0_60px_rgba(0,0,0,0.65)] relative flex flex-col border-x border-white/10">
+
+    <!-- =========================================================
+         HERO HEADER (Dark Espresso + Official Uploaded Logo)
+         ========================================================= -->
+    <header class="relative overflow-hidden bg-gradient-to-b from-[#1C1714] via-[#221C18] to-[#29211B] text-cream px-4 pt-3.5 pb-5 border-b border-gold/40">
+      <!-- Subtle Ambient Warm Glow -->
+      <div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-gold/15 blur-3xl"></div>
+
+      <!-- Top Utility Bar: Language Switcher & Stock Panel -->
+      <div class="relative z-10 flex items-center justify-between gap-2 mb-4">
+        <!-- Language Switcher (FA / EN) -->
+        <div class="inline-flex items-center bg-white/10 border border-gold/30 rounded-full p-0.5 backdrop-blur-sm" role="group" aria-label="Language Switcher">
+          <button id="lang-fa-btn" type="button" class="px-3 py-1 rounded-full text-xs font-bold transition min-h-[30px]">فارسی</button>
+          <button id="lang-en-btn" type="button" class="px-3 py-1 rounded-full text-xs font-bold transition min-h-[30px]">EN</button>
+        </div>
+
+        <!-- Today's Stock Toggle Button -->
+        <button
+          id="open-stock-btn"
+          type="button"
+          class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-gold/35 text-cream text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur-sm active:scale-95 transition min-h-[34px]"
+        >
+          <svg class="w-3.5 h-3.5 text-goldLight shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+          </svg>
+          <span id="stock-btn-label">موجودی امروز</span>
+          <span id="header-stock-dots" class="inline-flex items-center gap-1"></span>
+        </button>
+      </div>
+
+      <!-- Official Uploaded Logo in Crisp Warm-Ivory Frame -->
+      <div class="relative z-10 flex flex-col items-center text-center">
+        <div class="bg-[#FAF6F0] border border-[#B88A44]/50 rounded-2xl p-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.45)] mb-2.5">
+          <div class="relative" style="width:7rem;height:7rem">
+            <!-- Placeholder shown until the logo has loaded -->
+            <div class="logo-ph absolute inset-0 rounded-xl flex flex-col items-center justify-center animate-pulse"
+                 style="background:linear-gradient(135deg,#F1E9DD,#E6DCCC);transition:opacity .4s ease">
+              <span style="font-size:2rem;line-height:1">☕</span>
+              <span class="text-[11px] font-extrabold mt-1" style="color:#B88A44">Sin Bar</span>
+            </div>
+            <img
+              src="https://lh3.googleusercontent.com/d/19UFxc-qFwqjiFhVp597YolpOunj3574y=s320"
+              data-fallback="https://drive.google.com/thumbnail?id=19UFxc-qFwqjiFhVp597YolpOunj3574y&sz=w320"
+              referrerpolicy="no-referrer"
+              fetchpriority="high"
+              decoding="async"
+              alt="Sin Bar Logo"
+              class="absolute inset-0 w-full h-full object-contain block"
+              style="opacity:0;transition:opacity .5s ease"
+              onload="this.style.opacity=1;var p=this.parentNode.querySelector('.logo-ph');if(p){p.style.opacity=0;}"
+              onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}"
+            />
+          </div>
+        </div>
+        <h1 id="hero-title" class="text-xl font-extrabold tracking-tight text-cream">سین‌بار</h1>
+        <p id="hero-subtitle" class="text-xs text-goldLight/90 mt-0.5">کافی‌بار خانگی یاسین</p>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         STICKY INTERACTIVE HORIZONTAL AUTO-CENTERING CATEGORY BAR
+         ========================================================= -->
+    <nav id="sticky-category-nav" class="sticky top-0 z-30 bg-espresso/95 backdrop-blur-md border-b border-gold/30 shadow-md" style="position:-webkit-sticky;position:sticky;top:0">
+      <div id="category-scroller" class="category-scroller px-2.5 pt-2.5 pb-1.5">
+        <!-- Rendered by JS -->
+      </div>
+      <div id="category-dots" class="flex items-center justify-center gap-1 pb-2"></div>
+    </nav>
+
+    <!-- =========================================================
+         MAIN MENU SECTIONS (ALL 23 ITEMS)
+         ========================================================= -->
+    <main id="menu-container" class="flex-1 px-3.5 pt-4 space-y-6">
+      <!-- Rendered by JS -->
+    </main>
+
+    <!-- =========================================================
+         MENU INDICATORS LEGEND
+         ========================================================= -->
+    <section class="mt-6 mx-3.5 p-3.5 bg-white rounded-2xl border border-borderWarm text-xs text-mutedText space-y-1.5 shadow-2xs">
+      <div class="font-bold text-espresso text-xs mb-1 flex items-center gap-2">
+        <span class="w-1.5 h-3.5 bg-gold rounded-full inline-block"></span>
+        <span id="legend-title">راهنمای نشانه‌های منو</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-gold font-bold text-sm w-5 text-center">★</span>
+        <span id="legend-milk">منوط به موجودی شیر، خامه یا کرم‌های روز</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-sm w-5 text-center">❄️</span>
+        <span id="legend-ice">منوط به موجودی یخ</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-sm w-5 text-center">🍨</span>
+        <span id="legend-icecream">منوط به موجودی بستنی وانیلی</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DISTINCT DARK-THEMED INTERACTIVE FAQ FOOTER (14 FAQs)
+         ========================================================= -->
+    <footer class="mt-7 bg-[#1C1714] text-cream rounded-t-3xl border-t-2 border-gold/60 px-4 pt-6 pb-24 shadow-[0_-8px_30px_rgba(0,0,0,0.2)]">
+      <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-gold/25">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-goldLight text-lg">✦</span>
+            <h2 id="faq-section-title" class="text-base font-extrabold text-cream">سوالات پرتکرار </h2>
+          </div>
+          <p id="faq-section-sub" class="text-[11px] text-cream/65 mt-0.5">پاسخ شفاف و صادقانه به کنجکاوی‌های شما</p>
+        </div>
+        <span id="faq-count-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gold/20 text-goldLight border border-gold/40 shrink-0">۱۴ سوال</span>
+      </div>
+
+      <!-- Interactive FAQ Accordion List -->
+      <div id="faq-list" class="space-y-2">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Footer Signature -->
+      <div class="mt-24 pt-6 border-t border-white/10 text-center space-y-1.5">
+        <div id="footer-brand" class="text-xs font-bold text-goldLight">سین‌بار</div>
+        <div id="footer-tagline" class="text-[11px] text-cream/55">لحظه‌های گرم و خوش‌عطر در خانه</div>
+      </div>
+    </footer>
+
+    <!-- =========================================================
+         FLOATING BOTTOM ORDER BAR
+         ========================================================= -->
+    <div id="floating-order-bar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 px-3.5 pb-3.5 pt-2 pointer-events-none transition-all duration-300 translate-y-28 opacity-0">
+      <button
+        id="open-receipt-btn"
+        type="button"
+        class="pointer-events-auto w-full bg-espressoDeep text-cream rounded-2xl p-2 shadow-[0_10px_30px_rgba(0,0,0,0.45)] border border-gold/50 flex items-center justify-between gap-3 active:scale-[0.98] transition min-h-[58px]"
+      >
+        <div class="flex items-center gap-2.5 px-1.5">
+          <span id="order-count-badge" class="bg-gold text-espressoDeep font-extrabold text-sm w-8 h-8 rounded-xl flex items-center justify-center shadow">۰</span>
+          <div class="text-start">
+            <div id="floating-bar-sub" class="text-xs text-cream/80 font-medium">مورد انتخاب شده</div>
+          </div>
+        </div>
+        <div id="floating-bar-cta" class="bg-gradient-to-r from-gold to-goldLight text-espressoDeep font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm shrink-0">
+          مشاهده فاکتور سفارش
+        </div>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: TODAY'S STOCK MANAGEMENT (موجودی امروز)
+       ========================================================= -->
+  <div id="stock-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/70 backdrop-blur-xs animate-fade-in">
+    <div class="w-full max-w-[480px] bg-cream rounded-t-3xl p-5 shadow-2xl border-t border-gold/40 animate-slide-up">
+      <div class="w-12 h-1.5 bg-borderWarm rounded-full mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 id="stock-modal-title" class="text-base font-extrabold text-espresso">مدیریت موجودی امروز</h2>
+          <p id="stock-modal-sub" class="text-xs text-mutedText mt-0.5">آیتم‌های وابسته به‌صورت خودکار به‌روزرسانی می‌شوند</p>
+        </div>
+        <button type="button" class="close-modal-btn w-9 h-9 rounded-full bg-white border border-borderWarm flex items-center justify-center text-espresso active:scale-95" data-target="stock-modal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="space-y-2.5 mb-5">
+        <!-- Milk & Cream -->
+        <label class="flex items-center justify-between p-3 bg-white rounded-2xl border border-borderWarm cursor-pointer min-h-[58px]">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-creamDark flex items-center justify-center text-gold font-bold text-base">★</span>
+            <div>
+              <div id="stock-milk-title" class="text-sm font-bold text-espresso">شیر و خامه</div>
+              <div id="stock-milk-desc" class="text-[11px] text-mutedText">نوشیدنی‌های شیری، کرم آمریکانو، چای با شیر</div>
+            </div>
+          </div>
+          <input type="checkbox" id="toggle-milk" class="sr-only peer" checked />
+          <div class="w-12 h-7 bg-borderWarm rounded-full peer peer-checked:bg-gold relative transition-colors after:content-[''] after:absolute after:top-0.5 after:start-0.5 after:bg-white after:w-6 after:h-6 after:rounded-full after:shadow after:transition-transform rtl:peer-checked:after:-translate-x-5 ltr:peer-checked:after:translate-x-5"></div>
+        </label>
+
+        <!-- Ice -->
+        <label class="flex items-center justify-between p-3 bg-white rounded-2xl border border-borderWarm cursor-pointer min-h-[58px]">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-creamDark flex items-center justify-center text-base">❄️</span>
+            <div>
+              <div id="stock-ice-title" class="text-sm font-bold text-espresso">یخ</div>
+              <div id="stock-ice-desc" class="text-[11px] text-mutedText">آیس آمریکانو، آیس لاته، آیس موکا و آیس کارامل</div>
+            </div>
+          </div>
+          <input type="checkbox" id="toggle-ice" class="sr-only peer" checked />
+          <div class="w-12 h-7 bg-borderWarm rounded-full peer peer-checked:bg-gold relative transition-colors after:content-[''] after:absolute after:top-0.5 after:start-0.5 after:bg-white after:w-6 after:h-6 after:rounded-full after:shadow after:transition-transform rtl:peer-checked:after:-translate-x-5 ltr:peer-checked:after:translate-x-5"></div>
+        </label>
+
+        <!-- Ice Cream -->
+        <label class="flex items-center justify-between p-3 bg-white rounded-2xl border border-borderWarm cursor-pointer min-h-[58px]">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-creamDark flex items-center justify-center text-base">🍨</span>
+            <div>
+              <div id="stock-icecream-title" class="text-sm font-bold text-espresso">بستنی وانیلی</div>
+              <div id="stock-icecream-desc" class="text-[11px] text-mutedText">مخصوص آفوگاتو</div>
+            </div>
+          </div>
+          <input type="checkbox" id="toggle-icecream" class="sr-only peer" checked />
+          <div class="w-12 h-7 bg-borderWarm rounded-full peer peer-checked:bg-gold relative transition-colors after:content-[''] after:absolute after:top-0.5 after:start-0.5 after:bg-white after:w-6 after:h-6 after:rounded-full after:shadow after:transition-transform rtl:peer-checked:after:-translate-x-5 ltr:peer-checked:after:translate-x-5"></div>
+        </label>
+      </div>
+
+      <button id="stock-save-btn" type="button" class="close-modal-btn w-full py-3 rounded-2xl bg-espresso text-cream font-bold text-sm active:scale-[0.98] transition min-h-[46px]" data-target="stock-modal">
+        ذخیره و بازگشت به منو
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ORDER INVOICE / BARISTA TICKET (NO SMS / WHATSAPP)
+       ========================================================= -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm animate-fade-in">
+    <div class="w-full max-w-[480px] max-h-[94vh] bg-cream rounded-t-3xl sm:rounded-3xl flex flex-col shadow-2xl border-t sm:border border-gold/50 overflow-hidden animate-slide-up">
+
+      <!-- Receipt Header -->
+      <div class="bg-espresso text-cream px-4 py-3.5 flex items-center justify-between shrink-0 border-b border-gold/40">
+        <div class="flex items-center gap-3">
+          <div class="bg-[#FAF6F0] rounded-xl p-1 border border-gold/40 shrink-0">
+            <div class="relative" style="width:2.25rem;height:2.25rem">
+              <div class="logo-ph absolute inset-0 rounded-lg flex items-center justify-center animate-pulse text-base" style="background:#F1E9DD;transition:opacity .4s ease">☕</div>
+              <img src="https://lh3.googleusercontent.com/d/19UFxc-qFwqjiFhVp597YolpOunj3574y=s120" data-fallback="https://drive.google.com/thumbnail?id=19UFxc-qFwqjiFhVp597YolpOunj3574y&sz=w120" referrerpolicy="no-referrer" decoding="async" alt="Sin Bar Logo" class="absolute inset-0 w-full h-full object-contain block" style="opacity:0;transition:opacity .5s ease" onload="this.style.opacity=1;var p=this.parentNode.querySelector('.logo-ph');if(p){p.style.opacity=0;}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}" />
+            </div>
+          </div>
+          <div>
+            <h2 id="receipt-title" class="text-base font-extrabold text-cream">فیش سفارش سین‌بار</h2>
+            <p id="receipt-subtitle" class="text-[11px] text-goldLight">این صفحه را مستقیماً به یاسین نشان دهید</p>
+          </div>
+        </div>
+        <button type="button" class="close-modal-btn w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-cream active:scale-95" data-target="receipt-modal" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Fullscreen Barista Mode Toggle -->
+      <div class="px-4 py-2.5 bg-creamDark/80 border-b border-borderWarm shrink-0">
+        <button
+          id="toggle-barista-mode-btn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-white border border-gold/60 text-espresso font-extrabold text-xs flex items-center justify-center gap-2 shadow-2xs active:scale-[0.98] transition min-h-[42px]"
+        >
+          <span>🧾</span>
+          <span id="barista-mode-label">نمایش بزرگ به باریستا</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Invoice Body -->
+      <div class="flex-1 overflow-y-auto px-4 py-3.5 space-y-3.5">
+        <!-- Optional Guest Name & Note -->
+        <div id="receipt-inputs-box" class="bg-white p-3.5 rounded-2xl border border-borderWarm space-y-3">
+          <div>
+            <label id="label-guest-name" for="guest-name-input" class="block text-xs font-bold text-espresso mb-1">نام مهمان (اختیاری)</label>
+            <input
+              id="guest-name-input"
+              type="text"
+              placeholder="مثلاً: سارا، مامان، علی..."
+              class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-sm text-espresso placeholder:text-mutedText/60 focus:outline-none focus:border-gold transition"
+            />
+          </div>
+          <div>
+            <label id="label-guest-note" for="guest-note-input" class="block text-xs font-bold text-espresso mb-1">یادداشت برای باریستا (اختیاری)</label>
+            <input
+              id="guest-note-input"
+              type="text"
+              placeholder="مثلاً: داغ‌تر، کم‌فوم، با یخ کمتر..."
+              class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-sm text-espresso placeholder:text-mutedText/60 focus:outline-none focus:border-gold transition"
+            />
+          </div>
+        </div>
+
+        <!-- Crisp High-Contrast Ticket Card -->
+        <div id="receipt-ticket-card" class="bg-white rounded-2xl border-2 border-dashed border-gold/60 p-4 space-y-3 shadow-2xs transition-all">
+          <div id="ticket-guest-banner" class="hidden pb-2.5 border-b border-dashed border-borderWarm flex items-center justify-between">
+            <span id="ticket-guest-label" class="text-xs font-bold text-mutedText">سفارش‌دهنده:</span>
+            <span id="ticket-guest-value" class="text-lg font-extrabold text-espresso"></span>
+          </div>
+
+          <div id="receipt-items-list" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div id="ticket-note-banner" class="hidden pt-2.5 border-t border-dashed border-borderWarm">
+            <div id="ticket-note-label" class="text-xs font-bold text-gold mb-1">یادداشت برای باریستا:</div>
+            <div id="ticket-note-value" class="text-sm font-bold text-espresso bg-gold/10 border border-gold/30 rounded-xl p-2.5"></div>
+          </div>
+
+          <div class="pt-2.5 border-t border-dashed border-borderWarm flex items-center justify-between">
+            <span id="receipt-total-label" class="text-xs font-bold text-mutedText">تعداد کل اقلام:</span>
+            <span id="receipt-total-value" class="text-base font-extrabold text-espresso">۰</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Invoice Footer Actions (NO SMS, NO WhatsApp) -->
+      <div class="p-3.5 bg-white border-t border-borderWarm flex items-center gap-2.5 shrink-0">
+        <button
+          id="clear-order-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 font-bold text-xs active:scale-95 transition min-h-[44px]"
+        >پاک کردن فاکتور</button>
+        <button
+          id="back-to-menu-btn"
+          type="button"
+          class="close-modal-btn flex-1 py-2.5 rounded-xl bg-espresso text-cream font-bold text-xs sm:text-sm active:scale-95 transition min-h-[44px]"
+          data-target="receipt-modal"
+        >بازگشت به منو</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] bg-espressoDeep text-cream text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-gold/50 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4 max-w-[340px] text-center">
+    پیام
+  </div>
+
+  <script>
+    // =====================================================================
+    // UI TRANSLATIONS (FA / EN)
+    // =====================================================================
+    const UI_TEXT = {
+      fa: {
+        title: 'سین‌بار',
+        subtitle: 'کافی‌بار خانگی یاسین',
+        stockBtn: 'موجودی امروز',
+        moreDetails: 'توضیحات بیشتر و مشخصات فنی',
+        hideDetails: 'بستن توضیحات',
+        addBtn: 'افزودن',
+        unavailable: 'ناموجود',
+        freeBadge: 'رایگان',
+        itemsSelected: 'مورد انتخاب شده',
+        viewTicketCta: 'مشاهده فاکتور سفارش',
+        legendTitle: 'راهنمای نشانه‌های منو',
+        legendMilk: 'منوط به موجودی شیر، خامه یا کرم‌های روز',
+        legendIce: 'منوط به موجودی یخ',
+        legendIceCream: 'منوط به موجودی بستنی وانیلی',
+        faqTitle: 'سوالات پرتکرار سین‌بار',
+        faqSub: 'پاسخ شفاف و صادقانه به کنجکاوی‌های شما',
+        faqCount: '۱۴ سوال',
+        footerBrand: 'سین‌بار',
+        footerTagline: 'لحظه‌های گرم و خوش‌عطر در خانه',
+        stockModalTitle: 'مدیریت موجودی امروز',
+        stockModalSub: 'آیتم‌های وابسته به‌صورت خودکار به‌روزرسانی می‌شوند',
+        stockMilkTitle: 'شیر و خامه',
+        stockMilkDesc: 'نوشیدنی‌های شیری، کرم آمریکانو، چای با شیر',
+        stockIceTitle: 'یخ',
+        stockIceDesc: 'آیس آمریکانو، آیس لاته، آیس موکا و آیس کارامل',
+        stockIceCreamTitle: 'بستنی وانیلی',
+        stockIceCreamDesc: 'مخصوص آفوگاتو',
+        stockSaveBtn: 'ذخیره و بازگشت به منو',
+        receiptTitle: 'فیش سفارش سین‌بار',
+        receiptSubtitle: 'این صفحه را مستقیماً به یاسین نشان دهید',
+        baristaModeOn: 'نمایش بزرگ به باریستا',
+        baristaModeOff: 'بازگشت به حالت ویرایش فاکتور',
+        labelGuestName: 'نام مهمان (اختیاری)',
+        placeholderGuestName: 'مثلاً: سارا، مامان، علی...',
+        labelGuestNote: 'یادداشت برای باریستا (اختیاری)',
+        placeholderGuestNote: 'مثلاً: داغ‌تر، کم‌فوم، با یخ کمتر...',
+        ticketGuestLabel: 'سفارش‌دهنده:',
+        defaultGuestName: 'مهمان عزیز',
+        ticketNoteLabel: 'یادداشت برای باریستا:',
+        receiptTotalLabel: 'تعداد کل اقلام:',
+        clearOrderBtn: 'پاک کردن فاکتور',
+        backToMenuBtn: 'بازگشت به منو',
+        emptyOrder: 'سبد سفارش شما خالی است.',
+        toastAdded: (name) => `«${name}» به فاکتور اضافه شد`,
+        toastCleared: 'فاکتور سفارش پاک شد',
+        inCartBadge: (n) => `${toFaDigits(n)} عدد`,
+        itemUnit: 'عدد'
+      },
+      en: {
+        title: 'Sin Bar',
+        subtitle: "Yasin's Home Coffee Bar",
+        stockBtn: "Today's Stock",
+        moreDetails: 'More details & specs',
+        hideDetails: 'Hide details',
+        addBtn: 'Add',
+        unavailable: 'Unavailable',
+        freeBadge: 'Free',
+        itemsSelected: 'items selected',
+        viewTicketCta: 'View Order Ticket',
+        legendTitle: 'Menu Indicators',
+        legendMilk: 'Subject to daily milk, cream, or sauce availability',
+        legendIce: 'Subject to ice availability',
+        legendIceCream: 'Subject to vanilla ice cream availability',
+        faqTitle: 'Sin Bar FAQ',
+        faqSub: 'Honest, transparent answers to your burning questions',
+        faqCount: '14 FAQs',
+        footerBrand: 'Sin Bar',
+        footerTagline: 'Warm, aromatic moments at home',
+        stockModalTitle: "Today's Stock Availability",
+        stockModalSub: 'Dependent menu items update automatically',
+        stockMilkTitle: 'Milk & Cream',
+        stockMilkDesc: 'Milk-based drinks, Cream Americano, Milk Teas',
+        stockIceTitle: 'Ice',
+        stockIceDesc: 'Iced Americano, Iced Latte, Iced Mocha & Caramel',
+        stockIceCreamTitle: 'Vanilla Ice Cream',
+        stockIceCreamDesc: 'For Affogato',
+        stockSaveBtn: 'Save & Back to Menu',
+        receiptTitle: 'Sin Bar Order Ticket',
+        receiptSubtitle: 'Show this screen directly to Yasin',
+        baristaModeOn: 'Show to Barista',
+        baristaModeOff: 'Back to Edit Ticket',
+        labelGuestName: 'Guest Name (Optional)',
+        placeholderGuestName: 'e.g., Sara, Mom, Ali...',
+        labelGuestNote: 'Note for Barista (Optional)',
+        placeholderGuestNote: 'e.g., Extra hot, less foam, light ice...',
+        ticketGuestLabel: 'Guest:',
+        defaultGuestName: 'Valued Guest',
+        ticketNoteLabel: 'Note for Barista:',
+        receiptTotalLabel: 'Total Items:',
+        clearOrderBtn: 'Clear Order',
+        backToMenuBtn: 'Back to Menu',
+        emptyOrder: 'Your order ticket is empty.',
+        toastAdded: (name) => `Added "${name}" to ticket`,
+        toastCleared: 'Order ticket cleared',
+        inCartBadge: (n) => `${n} in cart`,
+        itemUnit: 'pcs'
+      }
+    };
+
+    // =====================================================================
+    // 6 CATEGORIES
+    // =====================================================================
+    const CATEGORIES = [
+      { id: 'espresso', icon: '☕', fa: 'بر پایه اسپرسو', en: 'Espresso-Based' },
+      { id: 'traditional', icon: '🫖', fa: 'قهوه سنتی', en: 'Traditional Coffee' },
+      { id: 'milk', icon: '🥛', fa: 'نوشیدنی‌های شیری', en: 'Milk-Based' },
+      { id: 'noncoffee', icon: '🍫', fa: 'بدون قهوه', en: 'Non-Coffee' },
+      { id: 'cold', icon: '🧊', fa: 'بار سرد', en: 'Cold Bar' },
+      { id: 'complimentary', icon: '💧', fa: 'همراه نوشیدنی', en: 'On the Side' }
+    ];
+
+    // =====================================================================
+    // ALL 23 MENU ITEMS (VERIFIED DRINK PHOTOS + VERBATIM PERSIAN TEXTS)
+    // =====================================================================
+    const MENU_ITEMS = [
+      // 1. Espresso-Based
+      {
+        id: 'single-espresso',
+        category: 'espresso',
+        img: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '☕',
+        fa: {
+          name: 'سینگل اسپرسو',
+          volume: '۳۰ سی‌سی',
+          short: 'یک شات خالص، متعادل و کلاسیک؛ بهترین انتخاب برای یک شروع سریع و پرانرژی بدون سنگینی زیاد.',
+          long: 'این نوشیدنی از عصاره‌گیری حدود ۷ تا ۹ گرم پودر قهوه آسیاب‌شده با فشار بالای دستگاه اسپرسوساز تهیه می‌شود. نتیجه، ۱۰۰٪ عصاره خالص قهوه با لایه‌ای نازک و طلایی از کرما (فوم طبیعی قهوه) روی سطح آن است که طعم اصلی و عطر دانه قهوه را بدون هیچ افزودنی منتقل می‌کند. میزان کافئین آن متعادل است و برای کسانی مناسب است که طعم واقعی قهوه را در حجم کم می‌پسندند.'
+        },
+        en: {
+          name: 'Single Espresso',
+          volume: '30 ml',
+          short: 'A pure, balanced, classic shot; the ideal choice for a quick, energizing start without heaviness.',
+          long: 'Extracted from 7–9g of finely ground coffee under high pressure. The result is 100% pure coffee essence crowned with a thin golden layer of crema, delivering the true flavor and aroma of the beans with balanced caffeine.'
+        }
+      },
+      {
+        id: 'double-espresso',
+        category: 'espresso',
+        img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '☕',
+        fa: {
+          name: 'دبل اسپرسو',
+          volume: '۶۰ سی‌سی',
+          short: 'دو شات کامل، غلیظ و پرقدرت؛ مخصوص زمانی که به یک تکان جدی و کافئین بالا نیاز دارید.',
+          long: 'دبل اسپرسو از عصاره‌گیری ۱۴ تا ۱۸ گرم پودر قهوه تهیه می‌شود و دقیقاً دو برابر سینگل اسپرسو حجم و کافئین دارد. ترکیب آن ۱۰۰٪ عصاره خالص قهوه با بافتی غلیظ‌تر، طعمی عمیق‌تر و ماندگاری طولانی‌تر در دهان است. لایه کرمای روی آن ضخیم‌تر است و تمام تلخی مطبوع و عطر قهوه را با حداکثر شدت ارائه می‌دهد.'
+        },
+        en: {
+          name: 'Double Espresso',
+          volume: '60 ml',
+          short: 'Two full, rich, and powerful shots; made for when you need a serious boost and high caffeine.',
+          long: 'Brewed from 14–18g of ground coffee, offering double the volume and caffeine of a single shot. 100% pure coffee extract with a thicker crema, deeper body, and a bold, lingering finish.'
+        }
+      },
+      {
+        id: 'double-in-single',
+        category: 'espresso',
+        img: 'https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '☕',
+        fa: {
+          name: 'دبل در فنجان سینگل (تک‌ظرف)',
+          volume: '۴۵ سی‌سی',
+          short: 'عصاره فشرده، سنگین و فوق‌العاده غلیظ؛ نهایت طعم قهوه در یک فنجان کوچک.',
+          long: 'در این روش، از بسکت دبل (حدود ۱۶ تا ۱۸ گرم قهوه) استفاده می‌شود اما عصاره‌گیری زودتر متوقف شده و در حجم کمتری (شبیه به ریسترتو) داخل فنجان کوچک سرو می‌شود. نتیجه، ۱۰۰٪ عصاره بسیار متراکم قهوه است که آب کمتری نسبت به دبل معمولی دارد؛ به همین دلیل غلظت و شیرینی طبیعی آن بیشتر، تلخی انتهایی آن کمتر و عطرش بسیار متمرکز است.'
+        },
+        en: {
+          name: 'Double in Single Cup',
+          volume: '45 ml',
+          short: 'Compressed, syrupy, and ultra-rich extract; maximum coffee flavor in a compact cup.',
+          long: 'Pulled using a double basket (16–18g of coffee) but stopped earlier into a smaller volume. With less water than a standard double, it delivers heightened natural sweetness, denser body, less bitterness, and concentrated aroma.'
+        }
+      },
+      {
+        id: 'americano-classic',
+        category: 'espresso',
+        img: 'https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '☕',
+        fa: {
+          name: 'آمریکانو کلاسیک',
+          volume: '۱۸۰ سی‌سی',
+          short: 'سبک، شفاف و خوش‌نوش؛ طعم واقعی قهوه بدون غلظت و سنگینی اسپرسو.',
+          long: 'این نوشیدنی از ترکیب حدود ۳۰ تا ۶۰ سی‌سی اسپرسو (بسته به تنظیم تک‌شات یا دبل) با ۱۲۰ تا ۱۵۰ سی‌سی آب داغ (حدود ۸۵ تا ۹۰ درجه سانتی‌گراد) تهیه می‌شود. اضافه شدن آب داغ، غلظت اسپرسو را باز می‌کند تا طعم‌های ظریف قهوه راحت‌تر حس شوند و نوشیدنی حالتی شبیه به قهوه دمی پیدا کند. نسبت تقریبی آن حدود ۲۵٪ اسپرسو و ۷۵٪ آب داغ است.'
+        },
+        en: {
+          name: 'Classic Americano',
+          volume: '180 ml',
+          short: 'Light, clean, and smooth; authentic coffee flavor without the heavy intensity of espresso.',
+          long: 'Crafted with 30–60 ml of espresso topped with 120–150 ml of hot water (85–90°C). Roughly 25% espresso and 75% water, opening up delicate tasting notes similar to brewed coffee.'
+        }
+      },
+      {
+        id: 'americano-large',
+        category: 'espresso',
+        img: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '☕',
+        fa: {
+          name: 'آمریکانو لارج',
+          volume: '۲۵۰ سی‌سی',
+          short: 'ملایم، پرحجم و ماندگار؛ همراه ایده‌آل برای کار، مطالعه یا گپ‌وگفت‌های طولانی.',
+          long: 'آمریکانو لارج با ۶۰ سی‌سی دبل اسپرسو و حدود ۱۹۰ سی‌سی آب داغ در ماگ سرو می‌شود. به دلیل نسبت بالاتر آب (حدود ۲۴٪ اسپرسو و ۷۶٪ آب داغ)، طعم آن از آمریکانو کلاسیک ملایم‌تر است، اما به خاطر استفاده از دبل اسپرسو، همچنان کافئین کامل و انرژی بالایی دارد و دیرتر سرد می‌شود.'
+        },
+        en: {
+          name: 'Large Americano',
+          volume: '250 ml',
+          short: 'Smooth, generous, and long-lasting; the ideal companion for work, study, or long conversations.',
+          long: 'Served in a mug with 60 ml double espresso (24%) and ~190 ml hot water (76%). Milder in taste than a classic Americano while retaining full double-shot caffeine and staying warm longer.'
+        }
+      },
+      {
+        id: 'cream-americano',
+        category: 'espresso',
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '☕',
+        fa: {
+          name: 'کرم آمریکانو',
+          volume: '۱۸۰ سی‌سی',
+          short: 'همان آمریکانوی خوش‌عطر، اما با بافتی نرم، مخملی و لطافت خامه‌ای.',
+          long: 'پایه این نوشیدنی مانند آمریکانو کلاسیک شامل حدود ۳۰ تا ۶۰ سی‌سی اسپرسو و حدود ۱۰۰ تا ۱۳۰ سی‌سی آب داغ است که روی آن با حدود ۲۰ سی‌سی لایه نرم خامه یا کرم زده‌شده پوشانده می‌شود. این لایه خامه‌ای هنگام نوشیدن، تیزی و تلخی قهوه سیاه را می‌گیرد و بدون اینکه مثل لاته کاملاً شیری شود، طعمی نرم و دلچسب ایجاد می‌کند.'
+        },
+        en: {
+          name: 'Cream Americano',
+          volume: '180 ml',
+          short: 'The same aromatic Americano, elevated with a velvety, creamy smoothness.',
+          long: 'Built on 30–60 ml espresso and 100–130 ml hot water, crowned with ~20 ml of soft whipped cream. Softens the edge of black coffee without becoming as milky as a latte.'
+        }
+      },
+
+      // 2. Traditional Coffee (FIXED IMAGE: Authentic dark brewed Turkish coffee cup)
+      {
+        id: 'turkish-coffee',
+        category: 'traditional',
+        img: 'https://images.unsplash.com/photo-1610889556528-9a770e32642f?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🫖',
+        optionLabel: { fa: 'میزان شیرینی:', en: 'Sweetness:' },
+        options: [
+          { id: 'plain', fa: 'ساده', en: 'Plain' },
+          { id: 'less-sweet', fa: 'کم‌شیرین', en: 'Less Sweet' },
+          { id: 'sweet', fa: 'شیرین', en: 'Sweet' }
+        ],
+        fa: {
+          name: 'قهوه ترک (سلف‌سرویس!)',
+          volume: '۷۰ سی‌سی',
+          short: 'اصیل، پُرعطر و خاطره‌انگیز؛ با این تفاوت که اینجا خودتان آشپز و باریستای فنجان خودتان هستید!',
+          long: 'این قهوه با پودر بسیار نرم (آسیاب مخصوص ترک)، آب سرد و در صورت تمایل شکر، به آرامی روی شعله ملایم در قهوه‌جوش دم می‌شود تا کف (کایماک) روی آن شکل بگیرد. قهوه‌جوش، پودر قهوه، شکر و گاز در اختیار شماست تا با میزان شیرینی دلخواه (ساده، کم‌شیرین یا شیرین) دم کنید. نوشیدنی نهایی بدون فیلتر شدن سرو می‌شود، بنابراین بافتی غلیظ دارد و در انتهای فنجان ته‌نشین می‌شود.'
+        },
+        en: {
+          name: 'Turkish Coffee (Self-Service!)',
+          volume: '70 ml',
+          short: 'Authentic, aromatic, and nostalgic — except here, you are the barista of your own cup!',
+          long: 'Slow-brewed in a cezve with extra-fine Turkish grind, cold water, and optional sugar until a rich kaymak foam forms. The cezve, coffee, sugar, and stove are all yours to brew unfiltered to your exact sweetness.'
+        }
+      },
+
+      // 3. Milk-Based
+      {
+        id: 'cortado',
+        category: 'milk',
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🥛',
+        fa: {
+          name: 'کورتادو',
+          volume: '۱۲۰ سی‌سی',
+          short: 'تعادل طلایی بین قهوه و شیر؛ جایی که طعم قهوه هنوز حرف اول را می‌زند اما تلخی‌اش نرم و مخملی شده است.',
+          long: 'کورتادو از نسبت برابر ۵۰٪ اسپرسو (۶۰ سی‌سی دبل اسپرسو) و ۵۰٪ شیر گرم بخاردهی‌شده (۶۰ سی‌سی) با لایه‌ای بسیار نازک از میکروفوم تشکیل می‌شود. شیر در این نوشیدنی فقط برای گرفتن تیزی و اسیدیته قهوه استفاده می‌شود و طعم قهوه را پنهان نمی‌کند؛ به همین دلیل بافتی غلیظ، گرم و کاملاً متعادل دارد.'
+        },
+        en: {
+          name: 'Cortado',
+          volume: '120 ml',
+          short: 'The golden balance of coffee and milk; espresso still leads, softened to a velvety finish.',
+          long: 'Equal parts 50% double espresso (60 ml) and 50% steamed warm milk (60 ml) with a whisper of microfoam. Cuts the acidity without masking the bold espresso character.'
+        }
+      },
+      {
+        id: 'cappuccino',
+        category: 'milk',
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '☕',
+        fa: {
+          name: 'کاپوچینو',
+          volume: '۱۸۰ سی‌سی',
+          short: 'سبک، کرمی و کلاسیک؛ ترکیب بی‌نقص اسپرسو زیر یک لایه ضخیم و نرم از فوم شیر.',
+          long: 'کاپوچینو بر پایه قانون کلاسیک یک‌سوم ساخته می‌شود: حدود ۶۰ سی‌سی اسپرسو (۳۳٪)، حدود ۶۰ سی‌سی شیر داغ (۳۳٪) و حدود ۶۰ سی‌سی فوم شیر ضخیم و مخملی (۳۳٪). نسبت فوم بالا باعث می‌شود نوشیدنی بافتی سبک و ابری داشته باشد و در عین حال طعم قهوه در آن پررنگ‌تر از کافه لاته حس شود.'
+        },
+        en: {
+          name: 'Cappuccino',
+          volume: '180 ml',
+          short: 'Light, creamy, and classic; espresso tucked beneath a thick, cloud-like blanket of milk foam.',
+          long: 'Follows the classic rule of thirds: ~60 ml espresso (33%), ~60 ml steamed milk (33%), and ~60 ml dense velvety foam (33%). Airy texture with a stronger coffee presence than a latte.'
+        }
+      },
+      {
+        id: 'cafe-latte',
+        category: 'milk',
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1561882468-9110e03e0f78?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🥛',
+        fa: {
+          name: 'کافه لاته',
+          volume: '۲۴۰ سی‌سی',
+          short: 'نرم، آرامش‌بخش و همه‌پسند؛ انتخابی مطمئن برای کسانی که قهوه را ملایم و پرشیر دوست دارند.',
+          long: 'این نوشیدنی شامل حدود ۶۰ سی‌سی اسپرسو (۲۵٪)، حدود ۱۶۰ سی‌سی شیر بخاردهی‌شده داغ (۶۷٪) و یک لایه نازک حدود ۲۰ سی‌سی فوم شیر نرم (۸٪) در سطح آن است. حجم بالای شیر، تلخی قهوه را به حداقل می‌رساند و نوشیدنی‌ای با بافت یکدست، لطیف و شیرینی طبیعیِ ناشی از گرم شدن شیر ایجاد می‌کند.'
+        },
+        en: {
+          name: 'Café Latte',
+          volume: '240 ml',
+          short: 'Smooth, comforting, and crowd-pleasing; a sure favorite for those who love mild, milky coffee.',
+          long: 'Combines ~60 ml espresso (25%), ~160 ml steamed hot milk (67%), and a thin ~20 ml layer of silky foam (8%). Minimizes bitterness while highlighting the natural sweetness of steamed milk.'
+        }
+      },
+      {
+        id: 'cafe-mocha',
+        category: 'milk',
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🍫',
+        fa: {
+          name: 'کافه موکا',
+          volume: '۲۴۰ سی‌سی',
+          short: 'پیوند جذاب قهوه و شکلات؛ درست روی مرز بین یک نوشیدنی کافئین‌دار و یک دسر گرم.',
+          long: 'کافه موکا از ترکیب حدود ۶۰ سی‌سی اسپرسو (۲۵٪)، حدود ۲۰ تا ۲۵ سی‌سی سس یا کرم کاکائو غلیظ (۱۰٪) و حدود ۱۵۵ سی‌سی شیر داغ و فوم نرم (۶۵٪) تهیه می‌شود. کاکائو با گرمای اسپرسو کاملاً حل می‌شود تا طعمی شکلاتی، شیرین و متعادل بسازد که همچنان حس و حال و انرژی قهوه در پس‌زمینه آن کاملاً مشهود است.'
+        },
+        en: {
+          name: 'Café Mocha',
+          volume: '240 ml',
+          short: 'An irresistible union of coffee and chocolate; right on the border of a caffeinated drink and a warm dessert.',
+          long: 'Blends ~60 ml espresso (25%), 20–25 ml rich cocoa cream/sauce (10%), and ~155 ml steamed milk & soft foam (65%). The cocoa melts seamlessly into the hot espresso for a balanced chocolaty cup.'
+        }
+      },
+      {
+        id: 'caramel-macchiato',
+        category: 'milk',
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🍯',
+        fa: {
+          name: 'کارامل ماکیاتو',
+          volume: '۲۴۰ سی‌سی',
+          short: 'شیرین، معطر و لایه‌لایه؛ ترکیب وسوسه‌انگیز شیر مخملی، اسپرسو و عطر گرم کارامل.',
+          long: 'این نوشیدنی شامل حدود ۱۵۵ سی‌سی شیر بخاردهی‌شده و فوم نرم (۶۵٪)، حدود ۲۰ تا ۲۵ سی‌سی سس یا کرم کارامل (۱۰٪) و حدود ۶۰ سی‌سی اسپرسو (۲۵٪) است که در مرحله آخر روی شیر ریخته می‌شود تا ساختار لایه‌ای ایجاد کند. در هر جرعه ابتدا عطر شیرین و کره‌ای کارامل و لطافت شیر را حس می‌کنید و سپس طعم گرم اسپرسو تعادل آن را کامل می‌کند.'
+        },
+        en: {
+          name: 'Caramel Macchiato',
+          volume: '240 ml',
+          short: 'Sweet, aromatic, and layered; velvety milk, espresso, and warm buttery caramel.',
+          long: 'Made with ~155 ml steamed milk & foam (65%), 20–25 ml caramel cream/sauce (10%), and ~60 ml espresso (25%) poured last for distinct layers of buttery sweetness and warm coffee.'
+        }
+      },
+
+      // 4. Non-Coffee
+      {
+        id: 'hot-chocolate',
+        category: 'noncoffee',
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🍫',
+        fa: {
+          name: 'شیر کاکائو داغ',
+          volume: '۲۴۰ سی‌سی',
+          short: 'گرم، صمیمی و نوستالژیک؛ یک لیوان آرامش شکلاتی بدون هیچ‌گونه کافئین قهوه.',
+          long: 'این نوشیدنی از ترکیب حدود ۲۱۰ سی‌سی شیر داغ و فوم‌گرفته (حدود ۸۸٪) با حدود ۳۰ سی‌سی کرم کاکائو غلیظ و باکیفیت (حدود ۱۲٪) تهیه می‌شود. بخاردهی شیر باعث می‌شود بافت آن سبک، کف‌آلود و یکدست شود و طعمی غلیظ‌تر و لطیف‌تر از شیر کاکائوهای معمولی خانگی داشته باشد.'
+        },
+        en: {
+          name: 'Hot Chocolate',
+          volume: '240 ml',
+          short: 'Warm, cozy, and nostalgic; a comforting cup of rich chocolate with zero coffee caffeine.',
+          long: 'Prepared with ~210 ml steamed, frothed milk (88%) and ~30 ml rich cocoa cream (12%). Steaming gives it a frothy, velvety café texture far smoother than ordinary home cocoa.'
+        }
+      },
+      {
+        id: 'caramel-milk',
+        category: 'noncoffee',
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🍯',
+        fa: {
+          name: 'کارامل میلک',
+          volume: '۲۴۰ سی‌سی',
+          short: 'شیرین، مخملی و آرامش‌بخش؛ نوشیدنی گرمی با عطر دلپذیر کارامل و بدون ذره‌ای کافئین.',
+          long: 'کارامل میلک ترکیبی از حدود ۲۱۵ سی‌سی شیر داغ بخاردهی‌شده (حدود ۹۰٪) و حدود ۲۵ سی‌سی سس یا کرم کارامل (حدود ۱۰٪) است که با لایه‌ای نازک از فوم شیر سرو می‌شود. گزینه‌ای عالی برای شب‌ها یا کسانی است که هوس یک نوشیدنی گرم، شیرین و کره‌ای دارند اما نمی‌خواهند کافئین مصرف کنند.'
+        },
+        en: {
+          name: 'Caramel Milk',
+          volume: '240 ml',
+          short: 'Sweet, velvety, and soothing; a warm buttery caramel drink completely free of caffeine.',
+          long: 'Combines ~215 ml steamed hot milk (90%) with ~25 ml caramel cream/sauce (10%) topped with light foam. Perfect for evenings or anyone craving a sweet, warm treat without caffeine.'
+        }
+      },
+      {
+        id: 'masala-tea',
+        category: 'noncoffee',
+        img: 'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🫖',
+        optionLabel: { fa: 'نحوه سرو:', en: 'Base:' },
+        options: [
+          { id: 'with-milk', fa: 'با شیر ★', en: 'With Milk ★', requiresMilk: true },
+          { id: 'without-milk', fa: 'بدون شیر', en: 'Without Milk' }
+        ],
+        fa: {
+          name: 'چای ماسالا',
+          volume: '۲۲۰ سی‌سی',
+          short: 'معطر، تند و پرانرژی؛ ترکیبی گرم از ادویه‌های هندی برای رفع خستگی و گرم کردن بدن.',
+          long: 'این نوشیدنی از پودر یا ترکیب ادویه‌های سنتی ماسالا (شامل دارچین، هل، زنجبیل، میخک و فلفل سیاه) به همراه چای سیاه تهیه می‌شود. قابل سرو در دو حالت است: با شیر (حدود ۲۲۰ سی‌سی شیر داغ بخاردهی‌شده برای بافتی غلیظ و کرمی) یا بدون شیر (حدود ۲۲۰ سی‌سی آب جوش برای طعمی سبک‌تر و تندتر).'
+        },
+        en: {
+          name: 'Masala Chai',
+          volume: '220 ml',
+          short: 'Aromatic, spiced, and revitalizing; a warm Indian spice blend to lift your mood.',
+          long: 'Made with traditional masala spices (cinnamon, cardamom, ginger, clove, black pepper) and black tea. Available with ~220 ml steamed milk for a creamy body, or with hot water for a lighter, spicier cup.'
+        }
+      },
+      // FIXED IMAGE: Creamy golden-brown spiced milky Karak tea
+      {
+        id: 'karak-tea',
+        category: 'noncoffee',
+        img: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🫖',
+        optionLabel: { fa: 'نحوه سرو:', en: 'Base:' },
+        options: [
+          { id: 'with-milk', fa: 'با شیر ★', en: 'With Milk ★', requiresMilk: true },
+          { id: 'without-milk', fa: 'بدون شیر', en: 'Without Milk' }
+        ],
+        fa: {
+          name: 'چای کرک',
+          volume: '۲۲۰ سی‌سی',
+          short: 'اصیل، غلیظ و سرشار از عطر هل و زعفران؛ انتخابی فوق‌العاده برای عصرهای دنج و روزهای خنک.',
+          long: 'چای کرک از ترکیب چای سیاه غلیظ با عطر پررنگ هل و زعفران و طعم شیرین ملایم تهیه می‌شود. این نوشیدنی نیز در دو حالت سرو می‌شود: با شیر (حدود ۲۲۰ سی‌سی شیر داغ فوم‌گرفته که بافت سنگین، کرمی و اصیل کرک را می‌سازد) یا بدون شیر (با ۲۲۰ سی‌سی آب جوش برای کسانی که نسخه سبک‌تر و بدون لبنیات آن را ترجیح می‌دهند).'
+        },
+        en: {
+          name: 'Karak Chai',
+          volume: '220 ml',
+          short: 'Rich, authentic, and fragrant with cardamom and saffron; ideal for cozy afternoons.',
+          long: 'Strong black tea infused with bold cardamom, saffron, and gentle sweetness. Served with ~220 ml frothed hot milk for the classic rich texture, or with hot water for a lighter dairy-free version.'
+        }
+      },
+
+      // 5. Cold Bar
+      {
+        id: 'iced-americano',
+        category: 'cold',
+        requiresIce: true,
+        img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🧊',
+        fa: {
+          name: 'آیس آمریکانو',
+          volume: '۲۵۰ سی‌سی',
+          short: 'خنک، شفاف و سرحال‌کننده؛ ساده‌ترین راه برای دریافت کافئین خالص در روزهای گرم.',
+          long: 'این نوشیدنی از ترکیب ۶۰ سی‌سی دبل اسپرسو (۲۴٪)، حدود ۱۱۰ سی‌سی آب خنک (۴۴٪) و حدود ۸۰ گرم یخ مکعبی (۳۲٪) تهیه می‌شود. ریختن اسپرسو روی آب سرد و یخ باعث می‌شود دمای نوشیدنی بلافاصله پایین بیاید، طعمی تمیز و بدون سنگینی داشته باشد و عطش را برطرف کند.'
+        },
+        en: {
+          name: 'Iced Americano',
+          volume: '250 ml',
+          short: 'Crisp, clean, and refreshing; the purest way to enjoy caffeine on warm days.',
+          long: '60 ml double espresso (24%) poured over ~110 ml cold water (44%) and ~80g ice cubes (32%). Instantly chilled for a clean, crisp, thirst-quenching coffee.'
+        }
+      },
+      {
+        id: 'iced-latte',
+        category: 'cold',
+        requiresIce: true,
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🧊',
+        fa: {
+          name: 'آیس لاته',
+          volume: '۲۵۰ سی‌سی',
+          short: 'خنک، ملایم و خوش‌توازن؛ ترکیب دلچسب شیر سرد، یخ و اسپرسو در یک لیوان خوش‌فرم.',
+          long: 'آیس لاته در لیوان پایه‌دار با حدود ۸۰ گرم یخ (۳۲٪)، حدود ۱۱۰ سی‌سی شیر سرد (۴۴٪) و ۶۰ سی‌سی دبل اسپرسو (۲۴٪) سرو می‌شود. شیر سرد لطافت بالایی به نوشیدنی می‌دهد و با آب شدن تدریجی یخ، طعمی بسیار ملایم، خنک و گوارا ایجاد می‌کند.'
+        },
+        en: {
+          name: 'Iced Latte',
+          volume: '250 ml',
+          short: 'Cool, smooth, and well-balanced; cold milk, ice, and espresso served in a stemmed glass.',
+          long: 'Served in a stemmed glass with ~80g ice (32%), ~110 ml chilled milk (44%), and 60 ml double espresso (24%). Silky, refreshing, and effortlessly smooth.'
+        }
+      },
+      {
+        id: 'iced-mocha',
+        category: 'cold',
+        requiresIce: true,
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🍫',
+        fa: {
+          name: 'آیس موکا',
+          volume: '۲۵۰ سی‌سی',
+          short: 'خنک، شکلاتی و پرانرژی؛ مثل یک شیرکاکائوی حرفه‌ای و خنک با طعم جذاب قهوه.',
+          long: 'ترکیبی از حدود ۷۵ گرم یخ (۳۰٪)، حدود ۹۵ سی‌سی شیر سرد (۳۸٪)، ۶۰ سی‌سی اسپرسو (۲۴٪) و حدود ۲۰ سی‌سی کرم کاکائو (۸٪). کرم کاکائو ابتدا با اسپرسو مخلوط می‌شود تا کاملاً یکدست شود و سپس به شیر سرد و یخ اضافه می‌گردد تا طعمی متعادل از شکلات و قهوه در هر جرعه حس شود.'
+        },
+        en: {
+          name: 'Iced Mocha',
+          volume: '250 ml',
+          short: 'Chilled, chocolaty, and energizing; like a crafted iced chocolate milk with rich espresso.',
+          long: 'Combines ~75g ice (30%), ~95 ml cold milk (38%), 60 ml espresso (24%), and ~20 ml cocoa cream (8%). Blended smoothly with hot espresso first before chilling over milk and ice.'
+        }
+      },
+      // FIXED IMAGE: Layered Iced Caramel Macchiato in clear glass with ice & caramel drizzle
+      {
+        id: 'iced-caramel',
+        category: 'cold',
+        requiresIce: true,
+        requiresMilk: true,
+        img: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🍯',
+        fa: {
+          name: 'آیس کارامل',
+          volume: '۲۵۰ سی‌سی',
+          short: 'خنک، شیرین و گوارا؛ ترکیب وسوسه‌کننده شیر سرد، اسپرسو و عطر کارامل.',
+          long: 'این نوشیدنی شامل حدود ۷۵ گرم یخ (۳۰٪)، حدود ۹۵ سی‌سی شیر سرد (۳۸٪)، ۶۰ سی‌سی اسپرسو (۲۴٪) و حدود ۲۰ سی‌سی کرم کارامل (۸٪) است. شیرینی ملایم کارامل با خنکی شیر و تلخی سبک قهوه ترکیب می‌شود و گزینه‌ای بسیار محبوب برای علاقه‌مندان به نوشیدنی‌های سرد و شیرین است.'
+        },
+        en: {
+          name: 'Iced Caramel',
+          volume: '250 ml',
+          short: 'Chilled, sweet, and refreshing; cold milk, espresso, and rich caramel aroma.',
+          long: 'Includes ~75g ice (30%), ~95 ml cold milk (38%), 60 ml espresso (24%), and ~20 ml caramel cream (8%). Gentle caramel sweetness balanced with chilled milk and espresso.'
+        }
+      },
+      {
+        id: 'affogato',
+        category: 'cold',
+        requiresIceCream: true,
+        img: 'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🍨',
+        fa: {
+          name: 'آفوگاتو',
+          volume: '۱۲۰ سی‌سی',
+          short: 'تضاد هیجان‌انگیز گرم و سرد؛ یک اسکوپ بستنی وانیلی غرق‌شده در اسپرسوی داغ.',
+          long: 'آفوگاتو دقیقاً بین نوشیدنی و دسر قرار می‌گیرد و از یک اسکوپ بستنی وانیلی (حدود ۶۰ تا ۷۰ گرم) تشکیل می‌شود که بلافاصله پیش از سرو، یک شات دبل یا سینگل اسپرسوی داغ (حدود ۴۵ تا ۶۰ سی‌سی) روی آن ریخته می‌شود. گرمای قهوه لایه بیرونی بستنی را آب می‌کند و سسی کرمی، شیرین و قهوه‌ای می‌سازد که هم با قاشق و هم به صورت نوشیدنی قابل میل کردن است.'
+        },
+        en: {
+          name: 'Affogato',
+          volume: '120 ml',
+          short: 'An exciting hot-and-cold contrast; a scoop of vanilla ice cream drowned in hot espresso.',
+          long: 'Sits right between drink and dessert: a 60–70g scoop of vanilla ice cream topped right before serving with 45–60 ml of hot espresso, creating a creamy, sweet coffee sauce.'
+        }
+      },
+
+      // 6. On the Side
+      {
+        id: 'water-glass',
+        category: 'complimentary',
+        isFree: true,
+        img: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '💧',
+        optionLabel: { fa: 'دمای آب:', en: 'Water Temp:' },
+        options: [
+          { id: 'cold', fa: 'سرد', en: 'Cold' },
+          { id: 'room', fa: 'دمای محیط', en: 'Room Temp' },
+          { id: 'lukewarm', fa: 'ولرم', en: 'Lukewarm' },
+          { id: 'warm', fa: 'کمی گرم', en: 'Slightly Warm' }
+        ],
+        fa: {
+          name: 'یک لیوان آب',
+          volume: '۲۰۰ تا ۲۵۰ سی‌سی',
+          short: 'برای تازه‌کردن کام قبل از قهوه و حفظ تعادل طعم بعد از آن؛ دقیقاً با دمایی که دوست دارید.',
+          long: 'نوشیدن چند جرعه آب پیش از قهوه باعث می‌شود پرزهای چشایی تمیز شوند و عطر و طعم واقعی نوشیدنی را بهتر حس کنید. این آیتم به صورت کاملاً رایگان و در چهار دمای انتخابی (سرد، دمای محیط، ولرم یا کمی گرم) در کنار سفارش شما سرو می‌شود.'
+        },
+        en: {
+          name: 'Glass of Water',
+          volume: '200–250 ml',
+          short: 'Cleanses your palate before coffee and keeps flavors balanced afterward — at your exact preferred temperature.',
+          long: 'A few sips of water before espresso refresh your taste buds so you experience the full aroma. Served complimentary in four temperature choices: Cold, Room Temp, Lukewarm, or Slightly Warm.'
+        }
+      },
+      {
+        id: 'coffee-chocolate',
+        category: 'complimentary',
+        isFree: true,
+        img: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=400&q=80',
+        fallbackIcon: '🍬',
+        optionLabel: { fa: 'انتخاب شما:', en: 'Preference:' },
+        options: [
+          { id: 'chocolate', fa: 'شکلات مخصوص قهوه', en: 'Coffee Chocolate' },
+          { id: 'candy', fa: 'آبنبات قهوه', en: 'Coffee Candy' },
+          { id: 'any', fa: 'فرقی ندارد', en: 'Either' }
+        ],
+        fa: {
+          name: 'شکلات مخصوص قهوه یا آبنبات قهوه',
+          volume: '۱ عدد',
+          short: 'یک طعم‌دهنده کوچک و دلچسب کنار فنجان شما برای کامل کردن لذت قهوه.',
+          long: 'بسته به موجودی روز، یک عدد شکلات تلخ/شیرین مخصوص سرو کنار قهوه یا یک عدد آبنبات با طعم قهوه به عنوان پذیرایی کنار سفارش قرار می‌گیرد تا تعادل تلخی و شیرینی نوشیدنی را کامل کند.'
+        },
+        en: {
+          name: 'Coffee Chocolate or Candy',
+          volume: '1 pc',
+          short: 'A delightful little bite alongside your cup to complete your coffee experience.',
+          long: 'Depending on daily availability, a piece of specialty coffee chocolate or coffee candy is served complimentary alongside your drink to balance sweetness and roast.'
+        }
+      }
+    ];
+
+    // =====================================================================
+    // 14 INTERACTIVE FAQs (VERBATIM PERSIAN + WITTY ENGLISH)
+    // =====================================================================
+    const FAQS = [
+      {
+        id: 1,
+        fa: {
+          q: '۱. قیمت نوشیدنی‌ها و نحوه تسویه‌حساب به چه صورت است؟',
+          a: 'ما اینجا کلا فی‌سبیل‌الله کار می‌کنیم! هیچ پولی نمی‌گیریم. اگه خیلی اصرار دارید پول بدید، کارتتون رو بذارید رو میز و برید، خودمون یه فکری به حالش می‌کنیم.'
+        },
+        en: {
+          q: '1. How much do drinks cost and how do we pay?',
+          a: "Everything here is completely on the house! We don't charge a dime. If you really insist on paying, just leave your credit card on the table and walk away—we'll figure something out."
+        }
+      },
+      {
+        id: 2,
+        fa: {
+          q: '۲. علت نام‌گذاری این مجموعه به نام «سین‌بار» چیست؟',
+          a: 'اون «سین» اولش از «یاسین» میاد، نه از «گناه» (Sin). صرفاً می‌خواستیم یه اسم باکلاس و خارجی‌طور بذاریم که کلاسِ کافی‌بار خونگی‌مون بره بالا.'
+        },
+        en: {
+          q: '2. Why is this place called "Sin Bar"?',
+          a: 'The "Sin" comes from "Yasin", not from actual sin! We just wanted a sleek, international-sounding name to elevate our home coffee bar status.'
+        }
+      },
+      {
+        id: 3,
+        fa: {
+          q: '۳. آیا در این مجموعه نوشیدنی‌های الکلی نیز سرو می‌شود؟',
+          a: 'استغفرالله!'
+        },
+        en: {
+          q: '3. Do you serve alcoholic beverages?',
+          a: 'Astaghfirullah! Absolutely not.'
+        }
+      },
+      {
+        id: 4,
+        fa: {
+          q: '۴. در صورت ناموجود بودن یکی از اقلام منو، چه گزینه‌هایی در دسترس است؟',
+          a: 'دفعه بعد خودتون بخرید بیارید.'
+        },
+        en: {
+          q: '4. What if a menu item is out of stock?',
+          a: 'Buy it and bring it yourself next time!'
+        }
+      },
+      {
+        id: 5,
+        fa: {
+          q: '۵. آیا برای مشتریان ویژه تخفیفی در نظر گرفته شده است؟',
+          a: 'بله، برای مشتریان خاص ۵۰٪ تخفیف روی قیمت «صفر تومن» اعمال می‌شه! علاوه بر این، اگه خیلی عزیز باشید، این افتخار نصیبتون می‌شه که خودتون لیوانتون رو هم بشورید.'
+        },
+        en: {
+          q: '5. Do VIP guests get a discount?',
+          a: 'Yes! Special guests receive a generous 50% discount off our $0 menu. Plus, if you are truly cherished, you earn the rare honor of washing your own mug.'
+        }
+      },
+      {
+        id: 6,
+        fa: {
+          q: '۶. چرا سرو قهوه ترک به صورت سلف‌سرویس ارائه می‌شود؟',
+          a: 'چون باریستا داریم، ولی حال وایسادن بالای سر قهوه‌جوش و تمیز کردنِ گازِ سررفته رو …! قهوه‌جوش و گاز در اختیارتونه؛ اگه واقعاً هوس کردید، عرصه در اختیار شماست.'
+        },
+        en: {
+          q: '6. Why is Turkish coffee self-service?',
+          a: "We have a barista, yes—but nobody here has the patience to babysit a cezve and scrub boiled-over coffee off the stove! The pot and stove are all yours if the craving hits."
+        }
+      },
+      {
+        id: 7,
+        fa: {
+          q: '۷. آیا امکان پرداخت انعام برای باریستا وجود دارد؟',
+          a: 'پولی نه، ولی تعریف و تمجیدهای اغراق‌آمیز (مثل «این بهترین لاته‌ای بود که تو عمرم خوردم»)، آوردن شیرینی خامه‌ای، یا جمع کردن میز خودتون به عنوان انعام رسمی پذیرفته می‌شه.'
+        },
+        en: {
+          q: '7. Can we tip the barista?',
+          a: 'Not in cash, no. However, wildly exaggerated compliments ("Best latte of my life!"), bringing cream pastries, or clearing your own table are officially accepted as tips.'
+        }
+      },
+      {
+        id: 8,
+        fa: {
+          q: '۸. آیا امکان سفارش به صورت بیرون‌بر فراهم است؟',
+          a: 'اگه تراول‌ ماگ یا لیوان یک‌بارمصرفِ خودتون رو آورده باشید، با کمال میل. ولی اگه قصد دارید با ماگ‌های سرامیکیِ خونه بزنید بیرون، باید سند ماشین یا خونه رو لطفا وثیقه بذارید.'
+        },
+        en: {
+          q: '8. Do you offer takeaway orders?',
+          a: 'Happily, if you bring your own travel mug or disposable cup. If you plan to walk out with our house ceramic mugs, please leave your car title or house deed as collateral.'
+        }
+      },
+      {
+        id: 9,
+        fa: {
+          q: '۹. ساعات کاری و زمان پذیرش مهمانان به چه صورت است؟',
+          a: 'ساعت کاری ما کاملاً تابعِ «مودِ باریستا» و «بیدار بودنش» هست. قبل از اومدن حتماً هماهنگ کنید؛ وگرنه ممکنه مجبور بشید خودتون درست کنید.'
+        },
+        en: {
+          q: '9. What are your opening hours?',
+          a: 'Strictly dependent on the barista’s mood and whether he is awake. Always coordinate before showing up, or you might end up making your own coffee.'
+        }
+      },
+      {
+        id: 10,
+        fa: {
+          q: '۱۰. در صورت نارضایتی از کیفیت نوشیدنی، فرایند ثبت شکایت چگونه است؟',
+          a: 'ما خیلی از نظرات و انتقادات شما استقبال میکنیم و فرم شکایات ما دقیقاً کنار سطل آشغال قرار داره؛ خیلی مرتب بنویسید، تا کنید و بندازید توش.'
+        },
+        en: {
+          q: '10. How do I file a complaint if I am unhappy with my drink?',
+          a: 'We warmly welcome your feedback! Our official complaint forms are located right next to the trash can—neatly write it down, fold it up, and drop it right in.'
+        }
+      },
+      {
+        id: 11,
+        fa: {
+          q: '۱۱. آیا امکان استفاده از وای‌فای در مجموعه وجود دارد؟',
+          a: 'بله، ولی رمز وای‌فای رایگان نیست.'
+        },
+        en: {
+          q: '11. Is Wi-Fi available?',
+          a: "Yes, it is—but the password isn't free."
+        }
+      },
+      {
+        id: 12,
+        fa: {
+          q: '۱۲. مدت زمان مجاز برای نشستن و استفاده از فضای کافی‌بار چقدر است؟',
+          a: 'تا وقتی که باریستا و صاحبخونه هستن.'
+        },
+        en: {
+          q: '12. How long am I allowed to sit and hang out?',
+          a: 'As long as the barista and the hosts are still around.'
+        }
+      },
+      {
+        id: 13,
+        fa: {
+          q: '۱۳. آیا امکان رزرو میز برای جمع‌های دوستانه وجود دارد؟',
+          a: 'اینجا کلاً یه میز و چند تا صندلیه؛ اگه بیشتر از سه چهار نفر هستید، بهتره از خونه حصیر بیارید که بشینیم روی زمین.'
+        },
+        en: {
+          q: '13. Can we reserve a table for a group?',
+          a: "We literally have one table and a few chairs. If there are more than three or four of you, please bring a picnic mat from home so we can sit on the floor."
+        }
+      },
+      {
+        id: 14,
+        fa: {
+          q: '۱۴. آیا دانه قهوه مصرفی شما از نوع تخصصی و تک‌خاستگاه است؟',
+          a: 'راستش بستگی داره اون ماه دایی علی چی از انگلیس اوورده باشه.'
+        },
+        en: {
+          q: '14. Are your coffee beans specialty single-origin?',
+          a: 'Honestly, it completely depends on whatever Uncle Ali brought back from the UK that month.'
+        }
+      }
+    ];
+
+    // =====================================================================
+    // APPLICATION STATE
+    // =====================================================================
+    const state = {
+      lang: 'fa',
+      activeCategory: 'espresso',
+      isProgrammaticScroll: false,
+      stock: {
+        milk: true,
+        ice: true,
+        icecream: true
+      },
+      expandedAccordions: new Set(),
+      expandedFaqs: new Set(),
+      selectedOptions: {
+        'turkish-coffee': 'plain',
+        'masala-tea': 'with-milk',
+        'karak-tea': 'with-milk',
+        'water-glass': 'room',
+        'coffee-chocolate': 'any'
+      },
+      cart: {},
+      baristaMode: false
+    };
+
+    // =====================================================================
+    // HELPERS
+    // =====================================================================
+    function toFaDigits(val) {
+      const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val).replace(/\d/g, (d) => fa[d]);
+    }
+
+    function formatNum(val) {
+      return state.lang === 'fa' ? toFaDigits(val) : String(val);
+    }
+
+    function t(key) {
+      return UI_TEXT[state.lang][key];
+    }
+
+    function isItemAvailable(item) {
+      if (item.requiresMilk && !state.stock.milk) return false;
+      if (item.requiresIce && !state.stock.ice) return false;
+      if (item.requiresIceCream && !state.stock.icecream) return false;
+      return true;
+    }
+
+    function getSelectedOption(item) {
+      if (!item.options || !item.options.length) return null;
+      let optId = state.selectedOptions[item.id];
+      let opt = item.options.find((o) => o.id === optId);
+      if (opt && opt.requiresMilk && !state.stock.milk) {
+        opt = item.options.find((o) => !o.requiresMilk) || item.options[0];
+        state.selectedOptions[item.id] = opt.id;
+      }
+      if (!opt) {
+        opt = item.options[0];
+        state.selectedOptions[item.id] = opt.id;
+      }
+      return opt;
+    }
+
+    function getCartKey(itemId, optId) {
+      return optId ? `${itemId}::${optId}` : `${itemId}::default`;
+    }
+
+    function getTotalCartCount() {
+      return Object.values(state.cart).reduce((sum, e) => sum + e.qty, 0);
+    }
+
+    function getItemTotalQty(itemId) {
+      return Object.values(state.cart).reduce((sum, e) => (e.itemId === itemId ? sum + e.qty : sum), 0);
+    }
+
+    // =====================================================================
+    // SLIDING 3-SLOT CATEGORY BAR + SCROLL-SPY (no scrollIntoView => no page jumps)
+    // =====================================================================
+    const CAT_WINDOW = 3;
+
+    function getCatWindowStart(idx) {
+      return Math.max(0, Math.min(idx - 1, CATEGORIES.length - CAT_WINDOW));
+    }
+
+    const PILL_ACTIVE = ['bg-gold', 'text-espressoDeep', 'border-goldLight', 'font-extrabold', 'shadow-md'];
+    const PILL_IDLE = ['bg-white/10', 'text-cream/85', 'border-white/15', 'font-semibold'];
+
+    function setActiveCategoryUI(catId) {
+      state.activeCategory = catId;
+      const idx = CATEGORIES.findIndex((c) => c.id === catId);
+      const start = getCatWindowStart(idx);
+      document.querySelectorAll('#category-scroller .cat-pill-btn').forEach((btn, i) => {
+        const active = i === idx;
+        const visible = i >= start && i < start + CAT_WINDOW;
+        btn.classList.remove(...PILL_ACTIVE, ...PILL_IDLE);
+        btn.classList.add(...(active ? PILL_ACTIVE : PILL_IDLE));
+        btn.classList.toggle('cat-hidden', !visible);
+        btn.tabIndex = visible ? 0 : -1;
+      });
+      document.querySelectorAll('#category-dots .cat-dot').forEach((d, i) => {
+        d.classList.toggle('on', i === idx);
+      });
+    }
+
+    function scrollToCategory(catId) {
+      const sec = document.getElementById(`sec-${catId}`);
+      if (!sec) return;
+      const navHeight = document.getElementById('sticky-category-nav').offsetHeight || 64;
+      const targetY = sec.getBoundingClientRect().top + window.scrollY - navHeight - 10;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+    }
+
+    function unlockProgrammaticScroll() {
+      clearTimeout(window.__scrollUnlockTimer);
+      state.isProgrammaticScroll = false;
+      updateActiveFromScroll();
+    }
+
+    function renderCategoryBar() {
+      const scroller = document.getElementById('category-scroller');
+      scroller.innerHTML = CATEGORIES.map((cat) => `
+        <button type="button" data-cat="${cat.id}"
+          class="cat-pill-btn px-2 py-2 rounded-full text-[11.5px] border active:scale-95 min-h-[36px]">
+          <span>${cat.icon}</span>
+          <span>${cat[state.lang]}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('category-dots').innerHTML =
+        CATEGORIES.map(() => '<span class="cat-dot"></span>').join('');
+
+      scroller.querySelectorAll('.cat-pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const catId = btn.getAttribute('data-cat');
+          state.isProgrammaticScroll = true;
+          setActiveCategoryUI(catId);
+          scrollToCategory(catId);
+          clearTimeout(window.__scrollUnlockTimer);
+          window.__scrollUnlockTimer = setTimeout(unlockProgrammaticScroll, 900);
+        });
+      });
+
+      setActiveCategoryUI(state.activeCategory);
+    }
+
+    // Scroll-spy: the active category is the last section whose top has passed the nav.
+    function updateActiveFromScroll() {
+      if (state.isProgrammaticScroll) return;
+      const nav = document.getElementById('sticky-category-nav');
+      const line = (nav ? nav.offsetHeight : 64) + 24;
+      let current = CATEGORIES[0].id;
+      for (const cat of CATEGORIES) {
+        const sec = document.getElementById(`sec-${cat.id}`);
+        if (sec && sec.getBoundingClientRect().top <= line) current = cat.id;
+      }
+      if (current !== state.activeCategory) setActiveCategoryUI(current);
+    }
+
+    let spyBound = false;
+    function setupSectionObserver() {
+      if (spyBound) return;
+      spyBound = true;
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { ticking = false; updateActiveFromScroll(); });
+      }, { passive: true });
+      // If the user grabs the page mid-animation, hand control back to scroll-spy.
+      ['wheel', 'touchstart'].forEach((ev) =>
+        window.addEventListener(ev, () => { if (state.isProgrammaticScroll) unlockProgrammaticScroll(); }, { passive: true })
+      );
+    }
+
+    // =====================================================================
+    // CART OPERATIONS
+    // =====================================================================
+    function addToCart(itemId) {
+      const item = MENU_ITEMS.find((i) => i.id === itemId);
+      if (!item || !isItemAvailable(item)) return;
+      const opt = getSelectedOption(item);
+      const key = getCartKey(item.id, opt ? opt.id : null);
+
+      if (state.cart[key]) {
+        state.cart[key].qty += 1;
+      } else {
+        state.cart[key] = { key, itemId: item.id, optId: opt ? opt.id : null, qty: 1 };
+      }
+      renderMenu();
+      updateFloatingBar();
+      showToast(UI_TEXT[state.lang].toastAdded(item[state.lang].name));
+    }
+
+    function decrementFromCard(itemId) {
+      const item = MENU_ITEMS.find((i) => i.id === itemId);
+      if (!item) return;
+      const opt = getSelectedOption(item);
+      const key = getCartKey(item.id, opt ? opt.id : null);
+
+      if (state.cart[key]) {
+        state.cart[key].qty -= 1;
+        if (state.cart[key].qty <= 0) delete state.cart[key];
+      } else {
+        const fallbackKey = Object.keys(state.cart).find((k) => state.cart[k].itemId === itemId);
+        if (fallbackKey) {
+          state.cart[fallbackKey].qty -= 1;
+          if (state.cart[fallbackKey].qty <= 0) delete state.cart[fallbackKey];
+        }
+      }
+      renderMenu();
+      updateFloatingBar();
+    }
+
+    function updateCartKeyQty(key, delta) {
+      if (!state.cart[key]) return;
+      state.cart[key].qty += delta;
+      if (state.cart[key].qty <= 0) delete state.cart[key];
+      renderMenu();
+      renderReceiptModal();
+      updateFloatingBar();
+      if (getTotalCartCount() === 0) {
+        closeModal('receipt-modal');
+      }
+    }
+
+    function clearOrder() {
+      state.cart = {};
+      state.baristaMode = false;
+      renderMenu();
+      updateFloatingBar();
+      closeModal('receipt-modal');
+      showToast(t('toastCleared'));
+    }
+
+    // =====================================================================
+    // RENDER MENU CARDS (TIGHT LAYOUT + INLINE VOLUME ON SAME ROW AS TITLE)
+    // =====================================================================
+    function getItemBadgesHtml(item) {
+      const b = [];
+      if (item.requiresMilk) b.push('<span class="text-gold font-bold">★</span>');
+      if (item.requiresIce) b.push('<span>❄️</span>');
+      if (item.requiresIceCream) b.push('<span>🍨</span>');
+      return b.join(' ');
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menu-container');
+      const keepY = window.scrollY;
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const items = MENU_ITEMS.filter((i) => i.category === cat.id);
+        return `
+          <section id="sec-${cat.id}" data-sec-id="${cat.id}" class="scroll-mt-16">
+            <div class="flex items-center gap-2 mb-2.5 px-0.5">
+              <span class="text-base">${cat.icon}</span>
+              <h2 class="text-sm font-extrabold text-espresso">${cat[state.lang]}</h2>
+              <span class="flex-1 h-[1px] bg-borderWarm"></span>
+            </div>
+            <div class="space-y-3">
+              ${items.map((item) => renderProductCard(item)).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      bindMenuCardEvents();
+      setupSectionObserver();
+      window.scrollTo({ top: keepY, left: 0, behavior: 'instant' });
+    }
+
+    function renderProductCard(item) {
+      const data = item[state.lang];
+      const available = isItemAvailable(item);
+      const isExpanded = state.expandedAccordions.has(item.id);
+      const selectedOpt = getSelectedOption(item);
+      const currentKey = getCartKey(item.id, selectedOpt ? selectedOpt.id : null);
+      const currentQty = state.cart[currentKey] ? state.cart[currentKey].qty : 0;
+      const totalQty = getItemTotalQty(item.id);
+
+      const optionsHtml =
+        item.options && item.options.length
+          ? `
+            <div class="mt-2.5 pt-2 border-t border-borderWarm/70 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-mutedText me-1">${item.optionLabel[state.lang]}</span>
+              ${item.options
+                .map((opt) => {
+                  const disabled = !available || (opt.requiresMilk && !state.stock.milk);
+                  const active = selectedOpt && selectedOpt.id === opt.id;
+                  return `
+                    <button
+                      type="button"
+                      data-item="${item.id}"
+                      data-opt="${opt.id}"
+                      ${disabled ? 'disabled' : ''}
+                      class="opt-btn text-[11px] font-bold px-2.5 py-1 rounded-lg border transition min-h-[28px] ${
+                        disabled
+                          ? 'bg-creamDark/60 text-mutedText/40 border-transparent line-through cursor-not-allowed'
+                          : active
+                          ? 'bg-espresso text-goldLight border-espresso'
+                          : 'bg-cream text-espresso border-borderWarm active:scale-95'
+                      }"
+                    >${opt[state.lang]}</button>
+                  `;
+                })
+                .join('')}
+            </div>
+          `
+          : '';
+
+      return `
+        <article class="bg-white rounded-2xl border border-borderWarm p-3 shadow-2xs transition ${
+          available ? '' : 'opacity-65 grayscale-[0.6]'
+        }">
+          <!-- Tight Top Row: Crisp Square Image + Inline Title/Volume + Short Description -->
+          <div class="flex items-start gap-3">
+            <!-- Thumbnail with Graceful Fallback -->
+            <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-[#2C231C] to-[#4A3B2C] relative flex items-center justify-center border border-borderWarm">
+              <img
+                src="${item.img}"
+                alt="${data.name}"
+                loading="lazy"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full items-center justify-center text-2xl bg-gradient-to-br from-[#2C231C] via-[#3A2D22] to-[#B88A44]/40">
+                ${item.fallbackIcon}
+              </div>
+              ${
+                !available
+                  ? `<div class="absolute inset-0 bg-espressoDeep/75 flex items-center justify-center p-1 text-center">
+                      <span class="text-[9.5px] font-bold text-cream bg-espressoDeep px-1.5 py-0.5 rounded-full border border-gold/40">${t('unavailable')}</span>
+                    </div>`
+                  : ''
+              }
+            </div>
+
+            <!-- Info Column (No awkward white gaps!) -->
+            <div class="flex-1 min-w-0">
+              <!-- Title & Volume on the EXACT SAME ROW -->
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-[13.5px] font-extrabold text-espresso leading-snug">
+                  ${data.name}
+                  <span class="text-xs ms-0.5">${getItemBadgesHtml(item)}</span>
+                </h3>
+                <span class="shrink-0 text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-cream border border-borderWarm text-gold whitespace-nowrap">
+                  ${data.volume}${item.isFree ? ` • ${t('freeBadge')}` : ''}
+                </span>
+              </div>
+
+              <!-- Short Description -->
+              <p class="text-[11.5px] text-mutedText leading-relaxed mt-1">
+                ${data.short}
+              </p>
+            </div>
+          </div>
+
+          <!-- Optional Customization Pills -->
+          ${optionsHtml}
+
+          <!-- Compact Bottom Row: Accordion Toggle + Add/Stepper -->
+          <div class="mt-2.5 pt-2 border-t border-borderWarm/70 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              data-acc="${item.id}"
+              aria-expanded="${isExpanded}"
+              class="acc-toggle-btn inline-flex items-center gap-1 text-[11px] font-bold text-gold hover:text-espresso py-1 px-1.5 -ms-1.5 rounded-lg active:bg-creamDark transition min-h-[32px]"
+            >
+              <span>${isExpanded ? t('hideDetails') : t('moreDetails')}</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${
+                totalQty > 0 && currentQty === 0
+                  ? `<span class="text-[10px] font-bold text-gold">${UI_TEXT[state.lang].inCartBadge(totalQty)}</span>`
+                  : ''
+              }
+              ${
+                !available
+                  ? `<span class="text-[11px] font-bold text-mutedText bg-creamDark px-2.5 py-1 rounded-lg">${t('unavailable')}</span>`
+                  : currentQty > 0
+                  ? `
+                    <div class="flex items-center gap-1.5 bg-cream border border-gold/60 rounded-xl p-0.5">
+                      <button type="button" data-action="add" data-item="${item.id}" class="qty-btn w-7 h-7 rounded-lg bg-espresso text-cream font-bold text-sm flex items-center justify-center active:scale-90 transition" aria-label="Increase">+</button>
+                      <span class="w-5 text-center text-xs font-extrabold text-espresso">${formatNum(currentQty)}</span>
+                      <button type="button" data-action="sub" data-item="${item.id}" class="qty-btn w-7 h-7 rounded-lg bg-white border border-borderWarm text-espresso font-bold text-sm flex items-center justify-center active:scale-90 transition" aria-label="Decrease">−</button>
+                    </div>
+                  `
+                  : `
+                    <button type="button" data-action="add" data-item="${item.id}" class="qty-btn px-3 py-1.5 rounded-xl bg-espresso text-cream text-xs font-bold flex items-center gap-1 shadow-2xs active:scale-95 transition min-h-[34px]">
+                      <span class="text-goldLight text-sm leading-none">+</span>
+                      <span>${t('addBtn')}</span>
+                    </button>
+                  `
+              }
+            </div>
+          </div>
+
+          <!-- Smooth Collapsible Long Technical Description -->
+          <div id="acc-panel-${item.id}" class="accordion-panel ${isExpanded ? 'open' : ''}">
+            <div class="accordion-inner">
+              <div class="mt-2 p-2.5 rounded-xl bg-cream border border-borderWarm/80 text-[11.5px] text-espresso/90 leading-relaxed">
+                ${data.long}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindMenuCardEvents() {
+      document.querySelectorAll('.acc-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const itemId = btn.getAttribute('data-acc');
+          const panel = document.getElementById(`acc-panel-${itemId}`);
+          const chevron = btn.querySelector('svg');
+          const labelSpan = btn.querySelector('span');
+
+          if (state.expandedAccordions.has(itemId)) {
+            state.expandedAccordions.delete(itemId);
+            panel.classList.remove('open');
+            chevron.classList.remove('rotate-180');
+            labelSpan.textContent = t('moreDetails');
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            state.expandedAccordions.add(itemId);
+            panel.classList.add('open');
+            chevron.classList.add('rotate-180');
+            labelSpan.textContent = t('hideDetails');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedOptions[btn.getAttribute('data-item')] = btn.getAttribute('data-opt');
+          renderMenu();
+        });
+      });
+
+      document.querySelectorAll('.qty-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const itemId = btn.getAttribute('data-item');
+          const action = btn.getAttribute('data-action');
+          if (action === 'add') addToCart(itemId);
+          if (action === 'sub') decrementFromCard(itemId);
+        });
+      });
+    }
+
+    // =====================================================================
+    // RENDER INTERACTIVE DARK-THEMED FAQ FOOTER
+    // =====================================================================
+    function renderFaqs() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = FAQS.map((faq) => {
+        const isOpen = state.expandedFaqs.has(faq.id);
+        const content = faq[state.lang];
+        return `
+          <div class="rounded-2xl bg-white/[0.05] border border-gold/20 overflow-hidden transition">
+            <button
+              type="button"
+              data-faq="${faq.id}"
+              aria-expanded="${isOpen}"
+              class="faq-toggle-btn w-full flex items-center justify-between gap-3 px-3.5 py-3 text-start active:bg-white/10 transition min-h-[46px]"
+            >
+              <span class="text-xs font-bold text-cream leading-snug">${content.q}</span>
+              <svg class="w-4 h-4 text-goldLight shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+            <div id="faq-panel-${faq.id}" class="accordion-panel ${isOpen ? 'open' : ''}">
+              <div class="accordion-inner">
+                <div class="px-3.5 pb-3.5 pt-0.5 text-[11.5px] text-cream/80 leading-relaxed border-t border-white/10">
+                  ${content.a}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.faq-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.getAttribute('data-faq'), 10);
+          const panel = document.getElementById(`faq-panel-${id}`);
+          const chevron = btn.querySelector('svg');
+
+          if (state.expandedFaqs.has(id)) {
+            state.expandedFaqs.delete(id);
+            panel.classList.remove('open');
+            chevron.classList.remove('rotate-180');
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            state.expandedFaqs.add(id);
+            panel.classList.add('open');
+            chevron.classList.add('rotate-180');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    // =====================================================================
+    // APPLY LANGUAGE (FA RTL / EN LTR)
+    // =====================================================================
+    function applyLanguage() {
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('lang', state.lang);
+      htmlEl.setAttribute('dir', state.lang === 'fa' ? 'rtl' : 'ltr');
+
+      const faBtn = document.getElementById('lang-fa-btn');
+      const enBtn = document.getElementById('lang-en-btn');
+      if (state.lang === 'fa') {
+        faBtn.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-gold text-espressoDeep shadow-2xs transition min-h-[30px]';
+        enBtn.className = 'px-3 py-1 rounded-full text-xs font-bold text-cream/80 hover:text-cream transition min-h-[30px]';
+      } else {
+        enBtn.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-gold text-espressoDeep shadow-2xs transition min-h-[30px]';
+        faBtn.className = 'px-3 py-1 rounded-full text-xs font-bold text-cream/80 hover:text-cream transition min-h-[30px]';
+      }
+
+      document.getElementById('hero-title').textContent = t('title');
+      document.getElementById('hero-subtitle').textContent = t('subtitle');
+      document.getElementById('stock-btn-label').textContent = t('stockBtn');
+      document.getElementById('legend-title').textContent = t('legendTitle');
+      document.getElementById('legend-milk').textContent = t('legendMilk');
+      document.getElementById('legend-ice').textContent = t('legendIce');
+      document.getElementById('legend-icecream').textContent = t('legendIceCream');
+      document.getElementById('faq-section-title').textContent = t('faqTitle');
+      document.getElementById('faq-section-sub').textContent = t('faqSub');
+      document.getElementById('faq-count-pill').textContent = t('faqCount');
+      document.getElementById('footer-brand').textContent = t('footerBrand');
+      document.getElementById('footer-tagline').textContent = t('footerTagline');
+      document.getElementById('floating-bar-cta').textContent = t('viewTicketCta');
+
+      // Modals
+      document.getElementById('stock-modal-title').textContent = t('stockModalTitle');
+      document.getElementById('stock-modal-sub').textContent = t('stockModalSub');
+      document.getElementById('stock-milk-title').textContent = t('stockMilkTitle');
+      document.getElementById('stock-milk-desc').textContent = t('stockMilkDesc');
+      document.getElementById('stock-ice-title').textContent = t('stockIceTitle');
+      document.getElementById('stock-ice-desc').textContent = t('stockIceDesc');
+      document.getElementById('stock-icecream-title').textContent = t('stockIceCreamTitle');
+      document.getElementById('stock-icecream-desc').textContent = t('stockIceCreamDesc');
+      document.getElementById('stock-save-btn').textContent = t('stockSaveBtn');
+
+      document.getElementById('receipt-title').textContent = t('receiptTitle');
+      document.getElementById('receipt-subtitle').textContent = t('receiptSubtitle');
+      document.getElementById('label-guest-name').textContent = t('labelGuestName');
+      document.getElementById('guest-name-input').placeholder = t('placeholderGuestName');
+      document.getElementById('label-guest-note').textContent = t('labelGuestNote');
+      document.getElementById('guest-note-input').placeholder = t('placeholderGuestNote');
+      document.getElementById('ticket-guest-label').textContent = t('ticketGuestLabel');
+      document.getElementById('ticket-note-label').textContent = t('ticketNoteLabel');
+      document.getElementById('receipt-total-label').textContent = t('receiptTotalLabel');
+      document.getElementById('clear-order-btn').textContent = t('clearOrderBtn');
+      document.getElementById('back-to-menu-btn').textContent = t('backToMenuBtn');
+
+      renderHeaderStockDots();
+      renderCategoryBar();
+      renderMenu();
+      renderFaqs();
+      updateFloatingBar();
+      if (!document.getElementById('receipt-modal').classList.contains('hidden')) {
+        renderReceiptModal();
+      }
+    }
+
+    function renderHeaderStockDots() {
+      const container = document.getElementById('header-stock-dots');
+      const items = [state.stock.milk, state.stock.ice, state.stock.icecream];
+      container.innerHTML = items
+        .map((active) => `<span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-emerald-400' : 'bg-red-400/80'}"></span>`)
+        .join('');
+    }
+
+    // =====================================================================
+    // FLOATING ORDER BAR & RECEIPT MODAL
+    // =====================================================================
+    function updateFloatingBar() {
+      const count = getTotalCartCount();
+      const bar = document.getElementById('floating-order-bar');
+      document.getElementById('order-count-badge').textContent = formatNum(count);
+      document.getElementById('floating-bar-sub').textContent = `${formatNum(count)} ${t('itemsSelected')}`;
+
+      if (count > 0) {
+        bar.classList.remove('translate-y-28', 'opacity-0');
+        bar.classList.add('translate-y-0', 'opacity-100');
+      } else {
+        bar.classList.add('translate-y-28', 'opacity-0');
+        bar.classList.remove('translate-y-0', 'opacity-100');
+      }
+    }
+
+    function renderReceiptModal() {
+      const entries = Object.values(state.cart);
+      const listEl = document.getElementById('receipt-items-list');
+      const inputsBox = document.getElementById('receipt-inputs-box');
+      const guestBanner = document.getElementById('ticket-guest-banner');
+      const noteBanner = document.getElementById('ticket-note-banner');
+      const baristaLabel = document.getElementById('barista-mode-label');
+      const ticketCard = document.getElementById('receipt-ticket-card');
+
+      const guestName = document.getElementById('guest-name-input').value.trim();
+      const guestNote = document.getElementById('guest-note-input').value.trim();
+
+      if (state.baristaMode) {
+        inputsBox.classList.add('hidden');
+        baristaLabel.textContent = t('baristaModeOff');
+        ticketCard.classList.add('p-5', 'border-gold');
+        guestBanner.classList.remove('hidden');
+        document.getElementById('ticket-guest-value').textContent = guestName || t('defaultGuestName');
+        if (guestNote) {
+          noteBanner.classList.remove('hidden');
+          document.getElementById('ticket-note-value').textContent = guestNote;
+        } else {
+          noteBanner.classList.add('hidden');
+        }
+      } else {
+        inputsBox.classList.remove('hidden');
+        baristaLabel.textContent = t('baristaModeOn');
+        ticketCard.classList.remove('p-5', 'border-gold');
+        guestBanner.classList.add('hidden');
+        noteBanner.classList.add('hidden');
+      }
+
+      document.getElementById('receipt-total-value').textContent = `${formatNum(getTotalCartCount())} ${t('itemUnit')}`;
+
+      if (!entries.length) {
+        listEl.innerHTML = `<div class="text-center py-6 text-xs text-mutedText">${t('emptyOrder')}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = entries
+        .map((entry) => {
+          const item = MENU_ITEMS.find((i) => i.id === entry.itemId);
+          if (!item) return '';
+          const data = item[state.lang];
+          const optObj = entry.optId && item.options ? item.options.find((o) => o.id === entry.optId) : null;
+          const optLabel = optObj ? optObj[state.lang].replace(' ★', '') : null;
+
+          if (state.baristaMode) {
+            return `
+              <div class="flex items-start justify-between gap-3 py-2 border-b border-dashed border-borderWarm last:border-b-0">
+                <div class="min-w-0">
+                  <div class="text-base font-extrabold text-espresso leading-snug">${data.name}</div>
+                  <div class="text-xs text-mutedText mt-1 flex flex-wrap items-center gap-1.5">
+                    <span class="font-bold text-gold">${data.volume}</span>
+                    ${optLabel ? `<span class="bg-espresso text-cream px-2 py-0.5 rounded-lg font-bold">${optLabel}</span>` : ''}
+                  </div>
+                </div>
+                <span class="shrink-0 bg-espresso text-goldLight font-extrabold text-base px-3 py-1 rounded-xl">
+                  × ${formatNum(entry.qty)}
+                </span>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="flex items-center justify-between gap-2 py-2 border-b border-dashed border-borderWarm last:border-b-0">
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-espresso truncate">${data.name}</div>
+                <div class="text-[11px] text-mutedText mt-0.5 flex flex-wrap items-center gap-1.5">
+                  <span class="text-gold font-bold">${data.volume}</span>
+                  ${optLabel ? `<span class="bg-cream px-2 py-0.5 rounded-lg border border-borderWarm text-espresso font-semibold">${optLabel}</span>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-key="${entry.key}" data-delta="1" class="receipt-qty-btn w-8 h-8 rounded-lg bg-espresso text-cream font-bold flex items-center justify-center active:scale-90">+</button>
+                <span class="w-5 text-center text-xs font-extrabold">${formatNum(entry.qty)}</span>
+                <button type="button" data-key="${entry.key}" data-delta="-1" class="receipt-qty-btn w-8 h-8 rounded-lg bg-cream border border-borderWarm text-espresso font-bold flex items-center justify-center active:scale-90">−</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('.receipt-qty-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          updateCartKeyQty(btn.getAttribute('data-key'), parseInt(btn.getAttribute('data-delta'), 10));
+        });
+      });
+    }
+
+    // =====================================================================
+    // MODALS & TOAST
+    // =====================================================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    // =====================================================================
+    // INIT
+    // =====================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage();
+
+      document.getElementById('lang-fa-btn').addEventListener('click', () => {
+        if (state.lang !== 'fa') {
+          state.lang = 'fa';
+          applyLanguage();
+        }
+      });
+      document.getElementById('lang-en-btn').addEventListener('click', () => {
+        if (state.lang !== 'en') {
+          state.lang = 'en';
+          applyLanguage();
+        }
+      });
+
+      document.getElementById('open-stock-btn').addEventListener('click', () => openModal('stock-modal'));
+
+      [
+        { id: 'toggle-milk', key: 'milk' },
+        { id: 'toggle-ice', key: 'ice' },
+        { id: 'toggle-icecream', key: 'icecream' }
+      ].forEach(({ id, key }) => {
+        document.getElementById(id).addEventListener('change', (e) => {
+          state.stock[key] = e.target.checked;
+          Object.keys(state.cart).forEach((cartKey) => {
+            const entry = state.cart[cartKey];
+            const item = MENU_ITEMS.find((i) => i.id === entry.itemId);
+            if (!item || !isItemAvailable(item)) {
+              delete state.cart[cartKey];
+            } else if (entry.optId === 'with-milk' && !state.stock.milk) {
+              delete state.cart[cartKey];
+            }
+          });
+          renderHeaderStockDots();
+          renderMenu();
+          updateFloatingBar();
+        });
+      });
+
+      document.getElementById('open-receipt-btn').addEventListener('click', () => {
+        state.baristaMode = false;
+        renderReceiptModal();
+        openModal('receipt-modal');
+      });
+
+      document.getElementById('toggle-barista-mode-btn').addEventListener('click', () => {
+        state.baristaMode = !state.baristaMode;
+        renderReceiptModal();
+      });
+
+      document.getElementById('clear-order-btn').addEventListener('click', clearOrder);
+
+      document.querySelectorAll('.close-modal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-target')));
+      });
+      ['stock-modal', 'receipt-modal'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target === document.getElementById(id)) closeModal(id);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
