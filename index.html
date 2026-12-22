@@ -2113,6 +2113,103 @@
       }
     }
 
+    // async function sendOrderByEmail() {
+    //   if (state.isSendingEmail) return;
+    //   const entries = Object.values(state.cart);
+    //   if (!entries.length) return;
+
+    //   const nameInput = document.getElementById('guest-name-input');
+    //   const emailInput = document.getElementById('guest-email-input');
+    //   const noteInput = document.getElementById('guest-note-input');
+    //   const errorBox = document.getElementById('email-error-box');
+
+    //   const guestName = nameInput.value.trim();
+    //   const guestEmail = emailInput.value.trim();
+    //   const guestNote = noteInput.value.trim();
+
+    //   if (!guestName) {
+    //     errorBox.textContent = t('errNameRequired');
+    //     errorBox.classList.remove('hidden');
+    //     nameInput.focus();
+    //     return;
+    //   }
+
+    //   if (!guestEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) {
+    //     errorBox.textContent = t('errEmailRequired');
+    //     errorBox.classList.remove('hidden');
+    //     emailInput.focus();
+    //     return;
+    //   }
+
+    //   errorBox.classList.add('hidden');
+    //   state.isSendingEmail = true;
+    //   renderReceiptModal();
+
+
+    //   // Build clean bilingual order summary (English first, Persian second, no numbering, blank line between items)
+    //   const orderLines = entries
+    //     .map((entry) => {
+    //       const item = MENU_ITEMS.find((i) => i.id === entry.itemId);
+    //       if (!item) return '';
+    //       const optObj = entry.optId && item.options ? item.options.find((o) => o.id === entry.optId) : null;
+    //       const optEn = optObj ? ` (${optObj.en.replace(' ★', '')})` : '';
+    //       const optFa = optObj ? ` (${optObj.fa.replace(' ★', '')})` : '';
+    //       return `${item.en.name}${optEn} — ${item.en.volume} × ${entry.qty}\n${item.fa.name}${optFa} — ${item.fa.volume} × ${toFaDigits(entry.qty)}`;
+    //     })
+    //     .filter(Boolean)
+    //     .join('\n\n');
+
+    //   const totalCount = getTotalCartCount();
+    //   const formData = new FormData();
+    //   formData.append('access_key', WEB3FORMS_KEY);
+    //   formData.append('subject', 'سفارش جدید از سین‌بار ☕');
+    //   formData.append('from_name', 'سفارش‌گیر سین‌بار');
+    //   formData.append('replyto', guestEmail);
+    //   formData.append('email', guestEmail);
+    //   formData.append('Guest Name', guestName);
+    //   formData.append('Total Items', String(totalCount));
+    //   formData.append('Order List', orderLines);
+    //   formData.append('Barista Note', guestNote || 'None — ندارد');
+      
+
+
+
+
+
+      
+
+
+    //   try {
+    //     const res = await fetch('https://api.web3forms.com/submit', {
+    //       method: 'POST',
+    //       body: formData
+    //     });
+    //     const data = await res.json();
+
+    //     if (data.success) {
+    //       state.sentSnapshot = {
+    //         entries: entries.map((e) => ({ ...e })),
+    //         totalCount,
+    //         guestName,
+    //         guestNote
+    //       };
+    //       state.emailSent = true;
+    //       state.cart = {};
+    //       renderMenu();
+    //       updateFloatingBar();
+    //       showToast(t('toastEmailSent'));
+    //     } else {
+    //       errorBox.textContent = t('errSendFailed');
+    //       errorBox.classList.remove('hidden');
+    //     }
+    //   } catch {
+    //     errorBox.textContent = t('errNetwork');
+    //     errorBox.classList.remove('hidden');
+    //   } finally {
+    //     state.isSendingEmail = false;
+    //     renderReceiptModal();
+    //   }
+    // }
     async function sendOrderByEmail() {
       if (state.isSendingEmail) return;
       const entries = Object.values(state.cart);
@@ -2145,8 +2242,6 @@
       state.isSendingEmail = true;
       renderReceiptModal();
 
-
-      // Build clean bilingual order summary (English first, Persian second, no numbering, blank line between items)
       const orderLines = entries
         .map((entry) => {
           const item = MENU_ITEMS.find((i) => i.id === entry.itemId);
@@ -2160,29 +2255,27 @@
         .join('\n\n');
 
       const totalCount = getTotalCartCount();
-      const formData = new FormData();
-      formData.append('access_key', WEB3FORMS_KEY);
-      formData.append('subject', 'سفارش جدید از سین‌بار ☕');
-      formData.append('from_name', 'سفارش‌گیر سین‌بار');
-      formData.append('replyto', guestEmail);
-      formData.append('email', guestEmail);
-      formData.append('Guest Name', guestName);
-      formData.append('Total Items', String(totalCount));
-      formData.append('Order List', orderLines);
-      formData.append('Barista Note', guestNote || 'None — ندارد');
-      
 
-
-
-
-
-      
-
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: 'New Order - Sin Bar',
+        from_name: 'Sin Bar Order System',
+        replyto: guestEmail,
+        email: guestEmail,
+        'Guest Name': guestName,
+        'Total Items': String(totalCount),
+        'Order List': orderLines,
+        'Barista Note': guestNote || 'None'
+      };
 
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          body: formData
+          headers: {
+            'Content-Type': 'application/json; charset=UTF-8',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
 
